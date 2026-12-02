@@ -1,0 +1,14 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough">
+<header class="site-header"><nav class="container professional-nav" aria-label="RitaVoley">
+  <h:link outcome="/index" styleClass="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1.6"/><path d="M20 5c-4 8-4 15 0 22m0-22c8 3 13 9 15 15M5 20c7-2 13 0 15 7m0 0c6-2 11-4 15-7M12 7c-3 9-1 17 3 24m20-11c-6-5-10-7-17-7M20 27l-3 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="brand-word">Rita<span>Voley</span></span></h:link>
+  <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <h:link outcome="/index" value="#{msg['nav.home']}" styleClass="#{facesContext.viewRoot.viewId eq '/index.xhtml' ? 'nav-item nav-current' : 'nav-item'}"/>
+    <h:link outcome="/reserva" value="#{msg['nav.book']}" styleClass="#{facesContext.viewRoot.viewId eq '/reserva.xhtml' ? 'nav-item nav-current' : 'nav-item'}"/>
+    <h:link outcome="/reservas" value="#{msg['nav.list']}" styleClass="#{facesContext.viewRoot.viewId eq '/reservas.xhtml' ? 'nav-item nav-current' : 'nav-item'}"/>
+  </div>
+  <h:form id="idiomas" styleClass="language-switch" pt:aria-label="#{msg['nav.language']}">
+    <h:commandLink action="#{idiomaBean.cambiar('es')}" value="ES" styleClass="#{idiomaBean.idioma eq 'es' ? 'btn btn-sm btn-dark' : 'btn btn-sm btn-outline-dark'}" immediate="true"/>
+    <h:commandLink action="#{idiomaBean.cambiar('en')}" value="EN" styleClass="#{idiomaBean.idioma eq 'en' ? 'btn btn-sm btn-dark' : 'btn btn-sm btn-outline-dark'}" immediate="true"/>
+  </h:form>
+</nav></header>
+</ui:composition>

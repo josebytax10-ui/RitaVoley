@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough" template="/WEB-INF/templates/layout.xhtml">
+<ui:define name="metadata"><f:metadata><f:viewAction action="#{reservaBean.cargarResultado}"/></f:metadata></ui:define>
+<ui:define name="title">#{msg['result.title']}</ui:define>
+<ui:define name="content">
+<section class="receipt surface p-4 p-md-5 mx-auto"><h1 class="h2 fw-bold">#{msg['result.title']}</h1><h:panelGroup layout="block" rendered="#{not empty reservaBean.resultado}">
+<div class="alert alert-success mt-3">✓ #{msg['result.success']} · ##{reservaBean.resultado.id}</div>
+
+<dl class="receipt-grid"><dt>#{msg['form.name']}</dt><dd><h:outputText value="#{reservaBean.resultado.nombreCliente}"/></dd><dt>#{msg['form.date']}</dt><dd>#{reservaBean.resultado.fecha}</dd><dt>#{msg['list.time']}</dt><dd>#{reservaBean.hora(reservaBean.resultado.horaInicio)} – #{reservaBean.hora(reservaBean.resultado.horaFin)}</dd><dt>#{msg['list.hours']}</dt><dd>#{reservaBean.resultado.cantidadHoras}</dd>
+<dt>#{msg['result.rate']}</dt><dd>S/ <h:outputText value="#{reservaBean.resultado.tarifaBase}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></dd><dt>#{msg['result.subtotal']}</dt><dd>S/ <h:outputText value="#{reservaBean.resultado.subtotal}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></dd><dt>#{msg['result.discount']}</dt><dd>− S/ <h:outputText value="#{reservaBean.resultado.descuento}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></dd><dt>#{msg['result.surcharge']}</dt><dd>+ S/ <h:outputText value="#{reservaBean.resultado.recargo}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></dd></dl>
+<div class="total-box d-flex justify-content-between align-items-center"><span>#{msg['result.total']}</span><strong>S/ <h:outputText value="#{reservaBean.resultado.total}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></strong></div>
+</h:panelGroup><div class="d-flex flex-wrap gap-2 mt-4"><h:link outcome="/reserva" value="#{msg['form.title']}" styleClass="btn btn-primary"/><h:link outcome="/reservas" value="#{msg['nav.list']}" styleClass="btn btn-light"/></div></section>
+</ui:define>
+</ui:composition>

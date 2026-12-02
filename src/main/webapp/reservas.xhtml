@@ -1,0 +1,17 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough" template="/WEB-INF/templates/layout.xhtml">
+<ui:define name="metadata"><f:metadata><f:viewAction action="#{reservaBean.cargarLista}"/></f:metadata></ui:define>
+<ui:define name="title">#{msg['list.title']}</ui:define>
+<ui:define name="content">
+<div class="list-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4"><div><span class="eyebrow dark">RITA / VOLEY</span><h1 class="fw-bold">#{msg['list.title']}</h1><p class="text-secondary mb-0">#{msg['list.desc']}</p></div><h:link outcome="/reserva" value="+ #{msg['form.title']}" styleClass="btn btn-primary"/></div>
+<div class="surface list-surface p-3 p-md-4"><h:panelGroup layout="block" rendered="#{reservaBean.listaCargada and empty reservaBean.reservas}" styleClass="text-center py-5">#{msg['list.empty']}</h:panelGroup>
+<h:form id="listForm"><div class="table-responsive"><h:dataTable value="#{reservaBean.reservas}" var="r" rendered="#{not empty reservaBean.reservas}" styleClass="table table-hover align-middle mb-0" headerClass="table-light">
+<h:column><f:facet name="header">#{msg['list.id']}</f:facet>##{r.id}</h:column>
+<h:column><f:facet name="header">#{msg['form.name']}</f:facet><h:outputText value="#{r.nombreCliente}"/></h:column>
+<h:column><f:facet name="header">#{msg['form.date']}</f:facet>#{r.fecha}</h:column>
+<h:column><f:facet name="header">#{msg['list.time']}</f:facet>#{reservaBean.hora(r.horaInicio)} – #{reservaBean.hora(r.horaFin)}</h:column>
+<h:column><f:facet name="header">#{msg['list.hours']}</f:facet>#{r.cantidadHoras}</h:column>
+<h:column><f:facet name="header">#{msg['list.total']}</f:facet><strong>S/ <h:outputText value="#{r.total}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></strong></h:column>
+<h:column><f:facet name="header">#{msg['list.actions']}</f:facet><div class="d-flex gap-2"><h:link outcome="/reserva" value="#{msg['list.edit']}" styleClass="btn btn-sm btn-outline-primary"><f:param name="id" value="#{r.id}"/></h:link><h:commandButton value="#{msg['list.delete']}" action="#{reservaBean.eliminar(r.id)}" onclick="return confirm('#{msg['list.confirm']}');" styleClass="btn btn-sm btn-outline-danger"/></div></h:column>
+</h:dataTable></div></h:form></div>
+</ui:define>
+</ui:composition>

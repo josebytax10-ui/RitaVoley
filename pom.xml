@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.ritavoley</groupId>
+  <artifactId>RitaVoley</artifactId>
+  <version>3.0-AP3</version>
+  <packaging>war</packaging>
+  <name>Rita Voley - JSF MVC (Jetty)</name>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jetty.version>12.0.41</jetty.version>
+    <jersey.version>3.1.11</jersey.version>
+  </properties>
+  <dependencies>
+    <!-- Jetty provides Servlet 6.0. Other Jakarta EE services are bundled. -->
+    <dependency><groupId>jakarta.servlet</groupId><artifactId>jakarta.servlet-api</artifactId><version>6.0.0</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.glassfish</groupId><artifactId>jakarta.faces</artifactId><version>4.0.12</version></dependency>
+    <dependency><groupId>org.jboss.weld.servlet</groupId><artifactId>weld-servlet-shaded</artifactId><version>5.1.7.Final</version></dependency>
+    <dependency><groupId>org.glassfish.expressly</groupId><artifactId>expressly</artifactId><version>5.0.0</version></dependency>
+    <dependency><groupId>jakarta.annotation</groupId><artifactId>jakarta.annotation-api</artifactId><version>2.1.1</version></dependency>
+    <dependency><groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api</artifactId><version>3.0.0</version></dependency>
+    <dependency><groupId>org.glassfish.web</groupId><artifactId>jakarta.servlet.jsp.jstl</artifactId><version>3.0.1</version></dependency>
+    <!-- JAX-RS and JSON-P for the existing REST resource -->
+    <dependency><groupId>org.glassfish.jersey.containers</groupId><artifactId>jersey-container-servlet-core</artifactId><version>${jersey.version}</version></dependency>
+    <dependency><groupId>org.glassfish.jersey.inject</groupId><artifactId>jersey-hk2</artifactId><version>${jersey.version}</version></dependency>
+    <dependency><groupId>org.glassfish.jersey.media</groupId><artifactId>jersey-media-json-processing</artifactId><version>${jersey.version}</version></dependency>
+    <dependency><groupId>org.eclipse.parsson</groupId><artifactId>parsson</artifactId><version>1.1.7</version></dependency>
+    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.7</version></dependency>
+  </dependencies>
+  <build>
+    <finalName>RitaVoley</finalName>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version></plugin>
+      <plugin>
+        <groupId>org.eclipse.jetty.ee10</groupId><artifactId>jetty-ee10-maven-plugin</artifactId><version>${jetty.version}</version>
+        <configuration>
+          <httpConnector><host>127.0.0.1</host><port>8080</port></httpConnector>
+          <webApp><contextPath>/RitaVoley</contextPath></webApp>
+          <scan>0</scan>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

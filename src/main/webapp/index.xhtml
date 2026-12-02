@@ -1,0 +1,43 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" template="/WEB-INF/templates/layout.xhtml">
+<ui:define name="title">#{msg['nav.home']}</ui:define>
+<ui:define name="content">
+<section class="market-hero">
+  <h:graphicImage library="images" name="cancha-1.jpg" styleClass="hero-photo" alt="#{msg['home.photo1']}"/>
+  <div class="hero-shade"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy"><span class="hero-tag"><span class="status-dot"></span> #{msg['home.covered']}</span>
+    <h1>#{msg['club.hero1']}<span>#{msg['club.hero2']}</span></h1>
+    <p>#{msg['home.desc']}</p>
+    <h:link outcome="/reserva" value="#{msg['club.reserve']} →" styleClass="btn hero-cta"/>
+    </div>
+  </div>
+</section>
+<div class="container market-wrap">
+  <section class="booking-strip" aria-label="#{msg['home.info']}">
+    <div class="strip-item"><span class="strip-icon" aria-hidden="true">S/</span><div><span>#{msg['home.price']}</span><strong>S/ 15</strong></div></div>
+    <div class="strip-item"><span class="strip-icon" aria-hidden="true">◷</span><div><span>#{msg['home.hours']}</span><strong>08:00 – 03:00 (+1)</strong></div></div>
+    <div class="strip-item"><span class="strip-icon" aria-hidden="true">%</span><div><span>#{msg['home.discount']}</span><strong>10%</strong></div></div>
+    <h:link outcome="/reserva" value="#{msg['form.check']} →" styleClass="btn btn-primary strip-action"/>
+  </section>
+  <section class="court-section">
+    <div class="section-head"><div><span class="eyebrow dark">RITAVOLEY / CLUB</span><h2>#{msg['club.courtTitle']}</h2><p>#{msg['home.gallery']}</p></div><span class="sport-chip">🏐 #{msg['club.sport']}</span></div>
+    <div class="court-card">
+      <div id="canchaCarousel" class="carousel slide court-carousel" aria-label="#{msg['home.gallery']}">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><h:graphicImage library="images" name="cancha-1.jpg" styleClass="court-photo" alt="#{msg['home.photo1']}"/></div>
+          <div class="carousel-item"><h:graphicImage library="images" name="cancha-2.jpg" styleClass="court-photo" alt="#{msg['home.photo2']}"/></div>
+          <div class="carousel-item"><h:graphicImage library="images" name="cancha-3.jpg" styleClass="court-photo" alt="#{msg['home.photo3']}"/></div>
+        </div>
+        <span class="photo-chip">#{msg['club.realPhotos']}</span>
+        <button class="carousel-control-prev" type="button" data-bs-target="#canchaCarousel" data-bs-slide="prev" aria-label="#{msg['home.previous']}"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#canchaCarousel" data-bs-slide="next" aria-label="#{msg['home.next']}"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+        <div class="carousel-indicators"><button type="button" data-bs-target="#canchaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="#{msg['home.photo1']}"></button><button type="button" data-bs-target="#canchaCarousel" data-bs-slide-to="1" aria-label="#{msg['home.photo2']}"></button><button type="button" data-bs-target="#canchaCarousel" data-bs-slide-to="2" aria-label="#{msg['home.photo3']}"></button></div>
+      </div>
+      <div class="court-details"><span class="sport-chip">#{msg['club.sport']}</span><h3>RitaVoley</h3><p>#{msg['home.covered']}</p><div class="court-facts"><div><span>#{msg['home.hours']}</span><strong>#{msg['home.hoursValue']}</strong></div><div><span>#{msg['home.discount']}</span><strong>10%</strong></div></div><p class="weekend-note">#{msg['home.weekend']}</p><div class="court-bottom"><div class="court-price"><strong>S/ 15</strong><span> / #{msg['club.hour']}</span></div><h:link outcome="/reserva" value="#{msg['club.reserve']} →" styleClass="btn btn-primary"/></div></div>
+    </div>
+  </section>
+  <section class="steps-section"><div class="section-head"><div><span class="eyebrow dark">#{msg['home.simple']}</span><h2>#{msg['home.how']}</h2></div></div><div class="steps-grid"><article><span>01</span><h3>#{msg['club.step1']}</h3><p>#{msg['home.step1']}</p></article><article><span>02</span><h3>#{msg['club.step2']}</h3><p>#{msg['home.step2']}</p></article><article><span>03</span><h3>#{msg['club.step3']}</h3><p>#{msg['home.step3']}</p></article></div></section>
+  <section class="closing-banner"><div><h2>#{msg['club.ctaTitle']}</h2><p>#{msg['home.desc']}</p></div><h:link outcome="/reserva" value="#{msg['club.reserve']} →" styleClass="btn hero-cta"/></section>
+</div>
+</ui:define>
+</ui:composition>

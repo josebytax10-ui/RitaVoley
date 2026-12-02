@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough" lang="#{idiomaBean.idioma}">
+<f:view locale="#{idiomaBean.locale}">
+<ui:insert name="metadata"/>
+<h:head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>RitaVoley · <ui:insert name="title"/></title>
+  <h:outputStylesheet library="css" name="bootstrap.min.css"/>
+  <h:outputStylesheet library="css" name="ritavoley-club-v3.css"/>
+</h:head>
+<h:body>
+  <ui:include src="/WEB-INF/includes/header.xhtml"/>
+  <main class="page-content #{facesContext.viewRoot.viewId eq '/index.xhtml' ? 'market-home' : 'container inner-page'}">
+    <h:messages globalOnly="true" layout="list" styleClass="feedback list-unstyled" errorClass="alert alert-danger" infoClass="alert alert-success"/>
+    <ui:insert name="content"/>
+  </main>
+  <ui:include src="/WEB-INF/includes/footer.xhtml"/>
+  <h:outputScript library="js" name="bootstrap.bundle.min.js" target="body"/>
+  <ui:insert name="scripts"/>
+</h:body>
+</f:view>
+</html>
